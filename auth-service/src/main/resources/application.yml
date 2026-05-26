@@ -1,0 +1,43 @@
+server:
+  port: 8087
+
+logging:
+  level:
+    root: INFO
+    com.example.auth_service: DEBUG
+
+spring:
+  config:
+    import: optional:file:.env[.properties]
+
+  mvc:
+    throw-exception-if-no-handler-found: true
+
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5433/myapp_db}
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD}
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: ${DDL_AUTO:update}
+    show-sql: ${SHOW_SQL:true}
+
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: ${KC_ISSUER:http://localhost:8081/realms/my-realm}
+
+keycloak:
+  admin-realm: master
+  admin-client-id: ${KEYCLOAK_ADMIN_CLIENT_ID:admin-cli}
+  admin-client-secret: ${KEYCLOAK_ADMIN_CLIENT_SECRET}
+  realm: my-realm
+  base-url: ${KEYCLOAK_BASE_URL:http://localhost:8081}
+  client-id: ${KEYCLOAK_CLIENT_ID:my-app}
+  client-secret: ${KEYCLOAK_CLIENT_SECRET}
+  redirect-uri: ${KEYCLOAK_REDIRECT_URI:http://localhost:3000/callback}
+  username: ${KEYCLOAK_USERNAME:admin}
+  password: ${KEYCLOAK_PASSWORD}
